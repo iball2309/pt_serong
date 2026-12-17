@@ -8,3 +8,9 @@ const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 export const supabase = url && anonKey
   ? createClient(url, anonKey)
   : null;
+
+  console.log("Supabase Diagnostic:", {
+  urlConfigured: Boolean(url),
+  keyConfigured: Boolean(anonKey),
+  clientInitialized: Boolean(supabase),
+});
